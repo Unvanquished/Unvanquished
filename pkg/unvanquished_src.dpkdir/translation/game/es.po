@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-07-17 16:59+0200\n"
-"PO-Revision-Date: 2026-11-27 22:27+0000\n"
+"PO-Revision-Date: 2026-11-28 22:51+0000\n"
 "Last-Translator: fserrador <fserrador@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Spanish <https://hosted.weblate.org/projects/unvanquished/"
 "unvanquished/es/>\n"
@@ -578,7 +578,7 @@ msgstr "Vida"
 
 #: ui/hud_basics.rml:203
 msgid "fps"
-msgstr "fps"
+msgstr "mps"
 
 #: ui/hud_basics.rml:206
 msgid "ms"
@@ -1024,7 +1024,8 @@ msgstr "Anti‐alias"
 #: ui/options_graphics.rml:80
 msgid "Multisample anti-aliasing is preferred when both are enabled."
 msgstr ""
-"Se prefiere el modo de suavizado MSAA en caso de que ambos estén activos."
+"Se prefiere el suavizado de contornos por muestreo múltiple (multi‐muestra "
+"anti-aliasing) cuando ambos están habilitados."
 
 #: ui/options_graphics.rml:92
 msgid "Multisample anti-aliasing (MSAA)"
@@ -1613,19 +1614,19 @@ msgid ""
 "Classic First Person Shooter binds,<br />keys will be adjusted to your "
 "layout."
 msgstr ""
-"Atajos clásicos de tiros en primera persona, <br /> las teclas serán "
+"Atajos clásicos de tiros en primera persona, <br />las teclas serán "
 "ajustadas a tu disposición de teclado."
 
 #: ui/options_keys.rml:20
 msgid ""
 "One column shifted to the right,<br />keys will be adjusted to your layout."
 msgstr ""
-"Desplazado una columna hacia la derecha, <br /> las teclas serán ajustadas a "
+"Desplazado una columna hacia la derecha, <br />las teclas serán ajustadas a "
 "tu disposición de teclado."
 
 #: ui/options_keys.rml:24
 msgid "Special binds for left-handed,<br />touchpad users."
-msgstr "Atajos especiales para zurdos, <br /> usuarios de panel táctil."
+msgstr "Atajos especiales para zurdos, <br />usuarios de panel táctil."
 
 #: ui/options_keys.rml:28
 msgid "Gamepad"
@@ -2207,12 +2208,12 @@ msgstr "Pistola láser"
 #: ui/options_ui.rml:105 ui/server_setup.rml:301
 #: configs/weapon/mdriver.attr.cfg:1
 msgid "Mass Driver"
-msgstr "Mass Driver"
+msgstr "Unidad Masiva"
 
 #: ui/options_ui.rml:106 ui/server_setup.rml:305
 #: configs/weapon/chaingun.attr.cfg:1
 msgid "Chaingun"
-msgstr "Chaingun"
+msgstr "Ametralladora"
 
 #: ui/options_ui.rml:107
 msgid "Flamer"
@@ -2851,7 +2852,7 @@ msgstr ""
 
 #: configs/buildables/booster.attr.cfg:2
 msgid "Booster"
-msgstr "Booster"
+msgstr "Refuerzo"
 
 #: configs/buildables/booster.attr.cfg:3
 msgid ""
@@ -2952,7 +2953,7 @@ msgstr ""
 
 #: configs/buildables/overmind.attr.cfg:2
 msgid "Overmind"
-msgstr "Overmind"
+msgstr "Supermente"
 
 #: configs/buildables/overmind.attr.cfg:3
 msgid ""
@@ -3131,7 +3132,7 @@ msgstr ""
 
 #: configs/upgrades/jetpack.attr.cfg:2
 msgid "Jet Pack"
-msgstr "Jet Pack"
+msgstr "Mochila propulsora"
 
 #: configs/upgrades/jetpack.attr.cfg:3
 msgid ""
@@ -4974,7 +4975,7 @@ msgstr "¡A LUCHAR!"
 
 #: src/cgame/cg_rocket_draw.cpp:3783
 msgid "estimating"
-msgstr "Estimando"
+msgstr "estimando"
 
 #: src/cgame/cg_servercmds.cpp:451
 msgid ""
@@ -6067,7 +6068,7 @@ msgstr "Error de votación ($1$ de $2$; no se alcanzó el quórum)"
 
 #: src/sgame/sg_votes.cpp:879
 msgid "Team vote failed ($1$ of $2$; quorum not reached)"
-msgstr "Error de votación del equipo ($1$ de $2$; no se alcanzó el quórum)"
+msgstr "Error de votación del equipo ($1$ de $2$; no se alcanzó el quorum)"
 
 #: src/sgame/sg_votes.cpp:885
 msgid "Vote passed ($1$ — $2$)"
@@ -6080,12 +6081,12 @@ msgstr "Votación del equipo aprobada ($1$ — $2$)"
 #: src/sgame/sg_votes.cpp:892
 #, c-format
 msgid "Vote failed ($1$ — $2$; $3$% needed)"
-msgstr "Votación fallida ($1$ — $2$; se necesitaba %$3$)"
+msgstr "Votación fallida ($1$ — $2$; %$3$% necesario)"
 
 #: src/sgame/sg_votes.cpp:893
 #, c-format
 msgid "Team vote failed ($1$ — $2$; $3$% needed)"
-msgstr "Votación fallida ($1$ — $2$; $3$% se necesitaba)"
+msgstr "Votación fallida ($1$ — $2$; $3$% necesario)"
 
 #: src/shared/bg_misc.cpp:2487
 msgid "spectator"
