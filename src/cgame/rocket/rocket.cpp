@@ -433,13 +433,13 @@ void Rocket_Init()
 
 void Rocket_Shutdown()
 {
-	// Only try to destroy the librocket stuff if the cgame is a DLL.
-	// The destructors crash a lot and we don't want that to be a problem for people just playing the game.
-	// If the cgame is a process, freeing the memory is just pedantic since it is about to terminate.
+	// The RmlUi destructors crash a lot. Luckily we can skip (unless cg_pedanticShutdown)
+	// this function for NaCl or native exe VMs since the process is about to terminate
+	// anyway, which frees all memory.
 	// But if it is a DLL, shutdown is necessary because the memory is otherwise leaked and also
 	// libRocket has assertions in the global destructors that fire if things are not shut down
 	// (global destructors only run if the cgame is a DLL).
-#ifdef BUILD_VM_IN_PROCESS
+
 	extern std::vector<RocketDataFormatter*> dataFormatterList;
 	extern std::map<std::string, RocketDataGrid*> dataSourceMap;
 	extern std::queue< RocketEvent_t* > eventQueue;
@@ -483,7 +483,6 @@ void Rocket_Shutdown()
 		delete eventQueue.front();
 		eventQueue.pop();
 	}
-#endif // BUILD_VM_IN_PROCESS
 
 	trap_RemoveCommand( "rocket" );
 	trap_RemoveCommand( "rocketDebug" );
