@@ -6548,7 +6548,8 @@ void ClientAdminChallenge( int clientNum )
 	gclient_t       *client = level.clients + clientNum;
 	g_admin_admin_t *admin = client->pers.admin;
 
-	if ( !client->pers.pubkey_authenticated && admin && admin->pubkey[ 0 ] && ( level.time - client->pers.pubkey_challengedAt ) >= 6000 )
+	if ( !client->pers.pubkey_authenticated && admin && admin->msg[ 0 ] &&
+	     level.time - client->pers.pubkey_challengedAt >= ADMIN_CHALLENGE_RESEND_PERIOD )
 	{
 		trap_SendServerCommand( clientNum, va( "pubkey_decrypt %s", admin->msg2 ) );
 		client->pers.pubkey_challengedAt = level.time ^ ( 5 * clientNum ); // a small amount of jitter

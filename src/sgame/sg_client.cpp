@@ -1063,6 +1063,7 @@ const char *ClientConnect( int clientNum, bool firstTime )
 	// level in the case of being a victim of commands that compare privileges of invoker
 	client->pers.admin = G_admin_admin( client->pers.guid );
 	client->pers.pubkey_authenticated = false;
+	client->pers.pubkey_challengedAt = -ADMIN_CHALLENGE_RESEND_PERIOD;
 
 	if ( !G_admin_check_pubkey( client->pers.admin, pubkey ) )
 	{
