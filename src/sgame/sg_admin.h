@@ -133,6 +133,7 @@ void            G_admin_unregister_cmds();
 void            G_admin_cmdlist( gentity_t *ent );
 void            G_admin_writeconfig();
 void            G_admin_pubkey();
+bool            G_admin_check_pubkey( g_admin_admin_t *admin, Str::StringRef pubkey );
 
 bool        G_admin_ban_check( gentity_t *ent, char *reason, int rlen );
 bool        G_admin_cmd_check( gentity_t *ent );
