@@ -366,7 +366,7 @@ struct clientPersistant_t
 	addr_t   ip;
 	char     voice[ MAX_VOICE_NAME_LEN ];
 	bool useUnlagged;
-	int      pubkey_authenticated; // -1 = does not have pubkey, 0 = not authenticated, 1 = authenticated
+	bool pubkey_authenticated;
 	int      pubkey_challengedAt; // time at which challenge was sent
 
 	// level.time when teamoverlay info changed so we know to tell other players.
