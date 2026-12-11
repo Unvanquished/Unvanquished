@@ -1057,9 +1057,17 @@ const char *ClientConnect( int clientNum, bool firstTime )
 	}
 
 	trap_GenFingerprint( pubkey, sizeof( pubkey ), client->pers.guid, sizeof( client->pers.guid ) );
-	client->pers.admin = G_admin_admin( client->pers.guid );
 
+	// FIXME: in case of a pubkey impersonator (who does not know the private key), although
+	// admin commands are forbidden, the impersonator is already considered to have an admin
+	// level in the case of being a victim of commands that compare privileges of invoker
+	client->pers.admin = G_admin_admin( client->pers.guid );
 	client->pers.pubkey_authenticated = false;
+
+	if ( !G_admin_check_pubkey( client->pers.admin, pubkey ) )
+	{
+		return "Pubkey does not match admin records";
+	}
 
 	if ( client->pers.admin )
 	{

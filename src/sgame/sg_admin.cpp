@@ -120,10 +120,9 @@ struct g_admin_admin_t
 	char                 name[ MAX_NAME_LENGTH ];
 	char                 flags[ MAX_ADMIN_FLAGS ];
 	char                 pubkey[ RSA_STRING_LENGTH ];
-	char                 msg[ RSA_STRING_LENGTH ];
-	char                 msg2[ RSA_STRING_LENGTH ];
+	char                 msg[ RSA_STRING_LENGTH ]; // challenge message
+	char                 msg2[ RSA_STRING_LENGTH ]; // challenge encrypted by client's pubkey
 	qtime_t              lastSeen;
-	int                  counter;
 };
 
 int G_admin_joindelay( const g_admin_spec_t *ptr )
@@ -1075,12 +1074,6 @@ void G_admin_writeconfig()
 		admin_writeconfig_string( a->flags, f );
 		trap_FS_Write( "pubkey  = ", 10, f );
 		admin_writeconfig_string( a->pubkey, f );
-		trap_FS_Write( "msg     = ", 10, f );
-		admin_writeconfig_string( a->msg, f );
-		trap_FS_Write( "msg2    = ", 10, f );
-		admin_writeconfig_string( a->msg2, f );
-		trap_FS_Write( "counter = ", 10, f );
-		admin_writeconfig_int( a->counter, f );
 		trap_FS_Write( "lastseen = ", 11, f );
 		admin_writeconfig_int( a->lastSeen.tm_year * 10000 + a->lastSeen.tm_mon * 100 + a->lastSeen.tm_mday, f );
 		trap_FS_Write( "\n", 1, f );
@@ -1986,74 +1979,41 @@ static int cmplevel( const void *a, const void *b )
 	return ( ( g_admin_level_t * ) b )->level - ( ( g_admin_level_t * ) a )->level;
 }
 
+// FIXME: authentication challenge can be fairly easily spoofed by getting the target admin
+// to connect to an attacker-controlled server and mirroring their responses to the target
+// server. Maybe add a step that references the IP addresses of the current client/server
 void G_admin_pubkey()
 {
-	g_admin_admin_t *highest = nullptr, *a = nullptr;
-
-	// Uncomment this if your server lags (shouldn't happen unless you are on a *very* old computer)
-	// Will only regenerate messages when there are no active client (When they are all loading the map)
-#if 0
-	int             i;
-
-	for ( i = 0; i < level.maxclients; i++ )
+	// Only do 1 encryption per frame to avoid lag
+	for ( int i = 0; i < level.maxclients; i++ )
 	{
-		if ( g_entities[ i ].client && g_entities[ i ].client->pers.connected == CON_CONNECTED )
+		auto &pers = g_clients[ i ].pers;
+
+		if ( pers.connected != CON_DISCONNECTED && pers.admin != nullptr && !pers.admin->msg[ 0 ] )
 		{
+			g_admin_admin_t &admin = *pers.admin;
+
+			if ( !trap_RSA_GenerateMessage( admin.pubkey, admin.msg, admin.msg2 ) )
+			{
+				// If the key generation failed it can only be because of a bad pubkey
+				Log::Warn( "admin '%s' has invalid pubkey", admin.name );
+				pers.admin = nullptr;
+			}
+
 			return;
 		}
 	}
+}
 
-#endif
-
-	// Only do 1 encryption per frame to avoid lag
-	for ( a = g_admin_admins; a; a = a->next )
+bool G_admin_check_pubkey( g_admin_admin_t *admin, Str::StringRef pubkey )
+{
+	if ( !admin )
 	{
-		if ( a->counter == -1 && a->pubkey[ 0 ] )
-		{
-			highest = a;
-			break;
-		}
-		else if (!a->pubkey[ 0 ] )
-		{
-			continue;
-		}
-		else if ( a->counter == 0 )
-		{
-			if ( !a->msg2[ 0 ] )
-			{
-				a->counter = -1;
-			}
-			continue;
-		}
-		else if ( !highest )
-		{
-			highest = a;
-			continue;
-		}
-		else if ( highest->counter < a->counter )
-		{
-			highest = a;
-		}
+		return true; // non-admin pubkeys aren't recorded, anything is OK
 	}
 
-	if ( highest )
-	{
-		if ( trap_RSA_GenerateMessage( highest->pubkey, highest->msg, highest->msg2 ) )
-		{
-			highest->counter = 0;
-		}
-		else
-		{
-			// If the key generation failed it can only be because of a bad pubkey
-			// so we clear the pubkey and ask the client for a new one when he reconnects
-			highest->pubkey[ 0 ] = '\0';
-			highest->msg[ 0 ] = '\0';
-			highest->msg2[ 0 ] = '\0';
-			highest->counter = -1;
-		}
-
-		G_admin_writeconfig();
-	}
+	return pubkey.size() == RSA_STRING_LENGTH - 1 &&
+		0 == memcmp( admin->pubkey, pubkey.data(), RSA_STRING_LENGTH - 1 );
 }
 
 bool G_admin_readconfig( gentity_t *ent )
@@ -2234,17 +2194,13 @@ bool G_admin_readconfig( gentity_t *ent )
 			{
 				admin_readconfig_string( &cnf, a->pubkey, sizeof( a->pubkey ) );
 			}
-			else if ( !Q_stricmp( t, "msg" ) )
+			else if ( !Q_stricmp( t, "msg" ) ||
+			          !Q_stricmp( t, "msg2" ) ||
+			          !Q_stricmp( t, "counter" ) )
 			{
-				admin_readconfig_string( &cnf, a->msg, sizeof( a->msg ) );
-			}
-			else if ( !Q_stricmp( t, "msg2" ) )
-			{
-				admin_readconfig_string( &cnf, a->msg2, sizeof( a->msg2 ) );
-			}
-			else if ( !Q_stricmp( t, "counter" ) )
-			{
-				admin_readconfig_int( &cnf, &a->counter );
+				// ignore removed fields
+				char dummy[ 1 ];
+				admin_readconfig_string( &cnf, dummy, sizeof( dummy ) );
 			}
 			else if ( !Q_stricmp( t, "lastseen" ) )
 			{
@@ -2418,15 +2374,23 @@ bool G_admin_readconfig( gentity_t *ent )
 	{
 		if ( level.clients[ i ].pers.connected != CON_DISCONNECTED )
 		{
-			level.clients[ i ].pers.admin = level.clients[ i ].pers.pubkey_authenticated ?
-			                                G_admin_admin( level.clients[ i ].pers.guid ) : nullptr;
+			level.clients[ i ].pers.admin = G_admin_admin( level.clients[ i ].pers.guid );
 
 			if ( level.clients[ i ].pers.admin )
 			{
-				G_admin_authlog( &g_entities[ i ] );
-			}
+				char pubkey[ RSA_STRING_LENGTH ];
+				trap_GetPlayerPubkey( i, pubkey, sizeof( pubkey ) );
+				if ( !G_admin_check_pubkey( level.clients[ i ].pers.admin, pubkey ) )
+				{
+					trap_DropClient( i, "pubkey does not match admin records" );
+				}
 
-			G_admin_cmdlist( &g_entities[ i ] );
+				if ( level.clients[ i ].pers.pubkey_authenticated )
+				{
+					G_admin_authlog( &g_entities[ i ] );
+					G_admin_cmdlist( &g_entities[ i ] );
+				}
+			}
 		}
 	}
 
@@ -6588,9 +6552,6 @@ void ClientAdminChallenge( int clientNum )
 	{
 		trap_SendServerCommand( clientNum, va( "pubkey_decrypt %s", admin->msg2 ) );
 		client->pers.pubkey_challengedAt = level.time ^ ( 5 * clientNum ); // a small amount of jitter
-
-		// copy the decrypted message because generating a new message will overwrite it
-		G_admin_writeconfig();
 	}
 }
 
@@ -6604,7 +6565,7 @@ void Cmd_Pubkey_Identify_f( gentity_t *ent )
 		return;
 	}
 
-	if ( ent->client->pers.pubkey_authenticated || !admin->pubkey[ 0 ] || admin->counter == -1 )
+	if ( ent->client->pers.pubkey_authenticated || !admin )
 	{
 		return;
 	}
