@@ -50,6 +50,8 @@ struct gentity_t;
 #define G_ADMIN_BAN_STALE(b,t)   ( (b)->expires != 0 && (b)->expires + ( g_adminRetainExpiredBans.Get() ? 86400 : 0 ) <= (t) )
 #define G_ADMIN_BAN_IS_WARNING(b) ( (b)->warnCount < 0 )
 
+#define ADMIN_CHALLENGE_RESEND_PERIOD 6000
+
 /*
  * IMMUNITY - cannot be vote kicked, vote muted
  * NOCENSORFLOOD - cannot be censored or flood protected
