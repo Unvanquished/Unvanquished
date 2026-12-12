@@ -50,6 +50,8 @@ struct gentity_t;
 #define G_ADMIN_BAN_STALE(b,t)   ( (b)->expires != 0 && (b)->expires + ( g_adminRetainExpiredBans.Get() ? 86400 : 0 ) <= (t) )
 #define G_ADMIN_BAN_IS_WARNING(b) ( (b)->warnCount < 0 )
 
+#define ADMIN_CHALLENGE_RESEND_PERIOD 6000
+
 /*
  * IMMUNITY - cannot be vote kicked, vote muted
  * NOCENSORFLOOD - cannot be censored or flood protected
@@ -133,6 +135,7 @@ void            G_admin_unregister_cmds();
 void            G_admin_cmdlist( gentity_t *ent );
 void            G_admin_writeconfig();
 void            G_admin_pubkey();
+bool            G_admin_check_pubkey( g_admin_admin_t *admin, Str::StringRef pubkey );
 
 bool        G_admin_ban_check( gentity_t *ent, char *reason, int rlen );
 bool        G_admin_cmd_check( gentity_t *ent );
