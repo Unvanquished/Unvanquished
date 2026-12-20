@@ -98,7 +98,6 @@ struct enemyQueue_t
 enum bot_skill
 {
 	// movement skills
-	BOT_B_BASIC_MOVEMENT, // doesn't do anything as of now
 	BOT_A_SMALL_JUMP_ON_ATTACK, // small aliens (dretch and mantis) do jump from time to time when attacking, this helps dodging
 	BOT_A_MARA_JUMP_ON_ATTACK, // marauder jumps when in a fight
 	BOT_A_STRAFE_ON_ATTACK, // strafe when attacking to dodge bullets better
@@ -116,7 +115,6 @@ enum bot_skill
 	BOT_H_MEDKIT, // knows the medkit even exist
 
 	// fighting skills
-	BOT_B_BASIC_FIGHT, // doesn't do anything as of now
 	BOT_B_FAST_AIM,
 	BOT_A_AIM_HEAD,
 	BOT_A_AIM_BARBS, // precisely target barbs
