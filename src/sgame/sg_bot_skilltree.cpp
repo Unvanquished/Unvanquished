@@ -222,14 +222,14 @@ static const std::vector<botSkillTreeElement_t> skillTree =
 	////
 
 	// aliens
-	{ "safe-barbs",         BOT_A_SAFE_BARBS,              3,  TEAM_ALIENS, needs_one_of({BOT_B_PAIN}) },
-	{ "a-fast-flee",        BOT_A_FAST_FLEE,               7,  TEAM_ALIENS, needs_one_of({BOT_B_PAIN}) },
+	{ "safe-barbs",         BOT_A_SAFE_BARBS,              3,  TEAM_ALIENS, 0 },
+	{ "a-fast-flee",        BOT_A_FAST_FLEE,               7,  TEAM_ALIENS, 0 },
 
 	// humans
-	{ "buy-modern-armor",   BOT_H_BUY_MODERN_ARMOR,        10, TEAM_HUMANS, needs_one_of({BOT_B_PAIN}) },
+	{ "buy-modern-armor",   BOT_H_BUY_MODERN_ARMOR,        10, TEAM_HUMANS, 0 },
 	{ "prefer-armor",       BOT_H_PREFER_ARMOR,            5,  TEAM_HUMANS, needs_one_of({BOT_H_BUY_MODERN_ARMOR}) },
-	{ "h-fast-flee",        BOT_H_FAST_FLEE,               5,  TEAM_HUMANS, needs_one_of({BOT_B_PAIN}) },
-	{ "medkit",             BOT_H_MEDKIT,                  8,  TEAM_HUMANS, needs_one_of({BOT_B_PAIN}) },
+	{ "h-fast-flee",        BOT_H_FAST_FLEE,               5,  TEAM_HUMANS, 0 },
+	{ "medkit",             BOT_H_MEDKIT,                  8,  TEAM_HUMANS, 0 },
 
 
 	////
