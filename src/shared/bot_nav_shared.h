@@ -61,7 +61,8 @@ enum navPolyAreas
 	POLYAREA_GROUND     = 1 << 0,
 };
 
-// Part of header which must contain 4-byte members only
+// The navmesh header no longer needs to contain 4-byte members only. Try to keep it
+// safe for initializing with arbitrary memory content though (use bool8_t instead of bool).
 struct NavgenConfig {
 	float requestedCellHeight;
 	float stepSize;
@@ -135,20 +136,6 @@ template<class T> static inline void SwapArray( T block[], size_t len )
 		{
 			dtSwapEndian( &block[ i ] );
 		}
-	}
-}
-
-static inline void SwapNavMeshSetHeader( NavMeshSetHeader &header )
-{
-	SwapArray( ( unsigned int * ) &header, sizeof( header ) / sizeof( unsigned int ) );
-}
-
-static inline void SwapNavMeshTileHeader( NavMeshTileHeader &header )
-{
-	if ( LittleLong( 1 ) != 1 )
-	{
-		dtSwapEndian( &header.dataSize );
-		dtSwapEndian( &header.tileRef );
 	}
 }
 

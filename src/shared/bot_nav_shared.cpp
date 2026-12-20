@@ -249,7 +249,6 @@ std::string GetNavmeshHeader( fileHandle_t f, const NavgenConfig& config, NavMes
 	{
 		return "File too small";
 	}
-	SwapNavMeshSetHeader( header );
 
 	if ( header.magic != NAVMESHSET_MAGIC )
 	{

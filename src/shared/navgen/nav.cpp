@@ -148,8 +148,6 @@ void NavmeshGenerator::WriteFile( const NavgenTask &t ) {
 	header.mapId = GetNavgenMapId( mapName_ );
 	header.config = config_;
 
-	SwapNavMeshSetHeader( header );
-
 	qhandle_t file;
 	trap_FS_FOpenFile( filename.c_str(), &file, fsMode_t::FS_WRITE );
 
@@ -193,15 +191,11 @@ void NavmeshGenerator::WriteFile( const NavgenTask &t ) {
 		tileHeader.tileRef = t.tileCache->getTileRef( tile );
 		tileHeader.dataSize = tile->dataSize;
 
-		SwapNavMeshTileHeader( tileHeader );
 		if ( !Write( &tileHeader, sizeof( tileHeader ) ) ) return;
 
 		std::unique_ptr<unsigned char[]> data( new unsigned char[tile->dataSize] );
 
 		memcpy( data.get(), tile->data, tile->dataSize );
-		if ( LittleLong( 1 ) != 1 ) {
-			dtTileCacheHeaderSwapEndian( data.get(), tile->dataSize );
-		}
 
 		if ( !Write( data.get(), tile->dataSize ) ) return;
 	}

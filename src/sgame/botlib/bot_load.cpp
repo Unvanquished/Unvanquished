@@ -359,8 +359,6 @@ static navMeshStatus_t BotLoadNavMesh( int f, const NavgenConfig &config, const 
 
 		trap_FS_Read( &tileHeader, sizeof( tileHeader ), f );
 
-		SwapNavMeshTileHeader( tileHeader );
-
 		if ( !tileHeader.tileRef || !tileHeader.dataSize )
 		{
 			Log::Warn("Null Tile in navmesh" );
@@ -388,11 +386,6 @@ static navMeshStatus_t BotLoadNavMesh( int f, const NavgenConfig &config, const 
 		memset( data, 0, tileHeader.dataSize );
 
 		trap_FS_Read( data, tileHeader.dataSize, f );
-
-		if ( LittleLong( 1 ) != 1 )
-		{
-			dtTileCacheHeaderSwapEndian( data, tileHeader.dataSize );
-		}
 
 		dtCompressedTileRef tile = 0;
 		status = nav.cache->addTile( data, tileHeader.dataSize, DT_TILE_FREE_DATA, &tile );
