@@ -198,7 +198,7 @@ if (BUILD_SGAME)
     include(tools/cbse/CBSE.cmake)
 
     # Avoid generating CBSE in the NaCl subproject.
-    if (FORK EQUAL 2)
+    if (GAME_BUILD_SUBINVOCATION)
         CBSEFileList("${GAMELOGIC_DIR}/sgame/" sgame_GENERATED_CBSE)
     else()
         CBSE("sgame"
@@ -221,7 +221,7 @@ if (BUILD_SGAME)
             srclibs-fastlz
     )
 
-    if (BUILD_GAME_NACL AND NOT (FORK EQUAL 2))
+    if (BUILD_GAME_NACL AND NOT GAME_BUILD_SUBINVOCATION)
         include(ExternalProject)
         foreach(NACL_VMS_PROJECT ${NACL_VMS_PROJECTS})
             ExternalProject_Add_Step(${NACL_VMS_PROJECT} cbse-trigger
