@@ -153,7 +153,7 @@ void G_InitSkilltreeCvars()
 		"g_bot_skillset_baseSkills",
 		"Preferred skills for bots depending on levels, this is a level:skillName key:value list, example: " QQ("6:mantis-attack-jump, 3:prefer-armor"),
 		Cvar::NONE,
-		"1:movement 1:fighting 1:feels-pain 1:buy-modern-armor 1:medkit "
+		"1:feels-pain 1:buy-modern-armor 1:medkit "
 		"3:strafe-attack "
 		"5:aim-barbs 5:mantis-attack-jump 5:small-attack-jump 5:mara-attack-jump 5:goon-attack-jump 5:tyrant-attack-run 5:a-fast-flee 5:h-fast-flee 5:prefer-armor 5:lcannon-tricks "
 		"7:aim-head 7:predict-aim 7:safe-barbs "
@@ -200,15 +200,6 @@ static skillSet_t needs_one_of(std::initializer_list<bot_skill> skills)
 
 static const std::vector<botSkillTreeElement_t> skillTree =
 {
-	////
-	// Basic "categories". They bring no or almost no benefit. They
-	// are here to encourage the bot to specialise in a "field"
-	////
-
-	// movement skills
-	{ "movement",           BOT_B_BASIC_MOVEMENT,          2,  TEAM_NONE, 0 },
-	// fighting skills
-	{ "fighting",           BOT_B_BASIC_FIGHT,             3,  TEAM_NONE, 0 },
 	// situation awareness and survival
 	{ "feels-pain",         BOT_B_PAIN,                    2,  TEAM_NONE, 0 },
 
@@ -218,12 +209,12 @@ static const std::vector<botSkillTreeElement_t> skillTree =
 	////
 
 	// aliens
-	{ "strafe-attack",      BOT_A_STRAFE_ON_ATTACK,        6,  TEAM_ALIENS, needs_one_of({BOT_B_BASIC_MOVEMENT}) },
-	{ "small-attack-jump",  BOT_A_SMALL_JUMP_ON_ATTACK,    5,  TEAM_ALIENS, needs_one_of({BOT_B_BASIC_MOVEMENT}) },
-	{ "mara-attack-jump",   BOT_A_MARA_JUMP_ON_ATTACK,     5,  TEAM_ALIENS, needs_one_of({BOT_B_BASIC_MOVEMENT}) },
-	{ "mantis-attack-jump", BOT_A_LEAP_ON_ATTACK,          3,  TEAM_ALIENS, needs_one_of({BOT_B_BASIC_MOVEMENT}) },
-	{ "goon-attack-jump",   BOT_A_POUNCE_ON_ATTACK,        5,  TEAM_ALIENS, needs_one_of({BOT_B_BASIC_MOVEMENT}) },
-	{ "tyrant-attack-run",  BOT_A_TYRANT_CHARGE_ON_ATTACK, 5,  TEAM_ALIENS, needs_one_of({BOT_B_BASIC_MOVEMENT}) },
+	{ "strafe-attack",      BOT_A_STRAFE_ON_ATTACK,        6,  TEAM_ALIENS, 0 },
+	{ "small-attack-jump",  BOT_A_SMALL_JUMP_ON_ATTACK,    5,  TEAM_ALIENS, 0 },
+	{ "mara-attack-jump",   BOT_A_MARA_JUMP_ON_ATTACK,     5,  TEAM_ALIENS, 0 },
+	{ "mantis-attack-jump", BOT_A_LEAP_ON_ATTACK,          3,  TEAM_ALIENS, 0 },
+	{ "goon-attack-jump",   BOT_A_POUNCE_ON_ATTACK,        5,  TEAM_ALIENS, 0 },
+	{ "tyrant-attack-run",  BOT_A_TYRANT_CHARGE_ON_ATTACK, 5,  TEAM_ALIENS, 0 },
 
 
 	////
@@ -231,29 +222,29 @@ static const std::vector<botSkillTreeElement_t> skillTree =
 	////
 
 	// aliens
-	{ "safe-barbs",         BOT_A_SAFE_BARBS,              3,  TEAM_ALIENS, needs_one_of({BOT_B_PAIN}) },
-	{ "a-fast-flee",        BOT_A_FAST_FLEE,               7,  TEAM_ALIENS, needs_one_of({BOT_B_PAIN}) },
+	{ "safe-barbs",         BOT_A_SAFE_BARBS,              3,  TEAM_ALIENS, 0 },
+	{ "a-fast-flee",        BOT_A_FAST_FLEE,               7,  TEAM_ALIENS, 0 },
 
 	// humans
-	{ "buy-modern-armor",   BOT_H_BUY_MODERN_ARMOR,        10, TEAM_HUMANS, needs_one_of({BOT_B_PAIN}) },
+	{ "buy-modern-armor",   BOT_H_BUY_MODERN_ARMOR,        10, TEAM_HUMANS, 0 },
 	{ "prefer-armor",       BOT_H_PREFER_ARMOR,            5,  TEAM_HUMANS, needs_one_of({BOT_H_BUY_MODERN_ARMOR}) },
-	{ "h-fast-flee",        BOT_H_FAST_FLEE,               5,  TEAM_HUMANS, needs_one_of({BOT_B_PAIN}) },
-	{ "medkit",             BOT_H_MEDKIT,                  8,  TEAM_HUMANS, needs_one_of({BOT_B_PAIN}) },
+	{ "h-fast-flee",        BOT_H_FAST_FLEE,               5,  TEAM_HUMANS, 0 },
+	{ "medkit",             BOT_H_MEDKIT,                  8,  TEAM_HUMANS, 0 },
 
 
 	////
 	// Fighting skills
 	////
 
-	{ "fast-aim",           BOT_B_FAST_AIM,                8,  TEAM_NONE,   needs_one_of({BOT_B_BASIC_FIGHT}) },
-	{ "lcannon-tricks",     BOT_H_LCANNON_TRICKS,          3,  TEAM_HUMANS, needs_one_of({BOT_B_BASIC_FIGHT}) },
+	{ "fast-aim",           BOT_B_FAST_AIM,                8,  TEAM_NONE,   0 },
+	{ "lcannon-tricks",     BOT_H_LCANNON_TRICKS,          3,  TEAM_HUMANS, 0 },
 
 	// aliens
-	{ "aim-head",           BOT_A_AIM_HEAD,                10, TEAM_ALIENS, needs_one_of({BOT_B_BASIC_FIGHT}) },
-	{ "aim-barbs",          BOT_A_AIM_BARBS,               7,  TEAM_ALIENS, needs_one_of({BOT_B_BASIC_FIGHT}) },
+	{ "aim-head",           BOT_A_AIM_HEAD,                10, TEAM_ALIENS, 0 },
+	{ "aim-barbs",          BOT_A_AIM_BARBS,               7,  TEAM_ALIENS, 0 },
 
 	// humans
-	{ "predict-aim",        BOT_H_PREDICTIVE_AIM,          5,  TEAM_HUMANS, needs_one_of({BOT_B_BASIC_FIGHT}) },
+	{ "predict-aim",        BOT_H_PREDICTIVE_AIM,          5,  TEAM_HUMANS, 0 },
 };
 
 static bool ParseSkill( Str::StringRef name, bot_skill &skill )
